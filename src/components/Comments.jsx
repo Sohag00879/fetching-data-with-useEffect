@@ -1,11 +1,24 @@
-import React from 'react'
+import { useEffect, useState } from "react";
+import { fetchComments } from "../utils/fetchComments";
 
-const Comments = () => {
+
+const Comments = ({postId}) => {
+     const [comments,setComments] = useState([]);
+
+  useEffect(()=>{
+    
+    async function startFetching () {
+        const json = await fetchComments(postId);
+        setComments(json)
+    }
+
+    startFetching();
+
+  },[postId])
+
   return (
     <ul>
-        <li>Comment 1</li>
-        <li>Comment 2</li>
-        <li>Comment 3</li>
+        {comments.map(comment => <li key={comment.id}>{comment.name}</li>)}
     </ul>
   )
 }

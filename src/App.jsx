@@ -1,9 +1,11 @@
+
 import Comments from "./components/Comments";
 
 export default function App () {
+ 
   return (
     <div>
-      <Comments/>
+      <Comments postId="1"/>
     </div>
   )
 }
